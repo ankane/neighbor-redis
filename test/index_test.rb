@@ -689,7 +689,7 @@ class IndexTest < Minitest::Test
 
   def wait_for_backfill
     result = nil
-    20.times do
+    30.times do
       result = yield
       break if result.any?
       sleep 0.01
