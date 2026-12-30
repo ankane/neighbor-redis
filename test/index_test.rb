@@ -53,7 +53,7 @@ class IndexTest < Minitest::Test
     error = assert_raises do
       index.info
     end
-    assert_match(/no such index|Unknown Index name|not found/, error.message)
+    assert_match(/no such index|unknown index name|not found/i, error.message)
   end
 
   def test_count
@@ -106,7 +106,7 @@ class IndexTest < Minitest::Test
     error = assert_raises do
       index.search([1, 1, 1])
     end
-    assert_match(/no such index|Unknown Index name|not found/i, error.message)
+    assert_match(/no such index|unknown index name|not found/i, error.message)
 
     index.create
     result = wait_for_backfill { index.search([1, 1, 1]) }
@@ -647,7 +647,7 @@ class IndexTest < Minitest::Test
     error = assert_raises do
       index.drop
     end
-    assert_match(/no such index|Unknown Index name|not found/, error.message)
+    assert_match(/no such index|unknown index name|not found/i, error.message)
   end
 
   def test_id_type_integer
