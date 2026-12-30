@@ -14,7 +14,7 @@ jobs:
             redis-image: redis:8
           - ruby: 3.2
             gemfile: gemfiles/redis.gemfile
-            redis-image: redis/redis-stack-server:6.2.6-v9
+            redis-image: redis/redis-stack-server:7.2.0-v20
           - ruby: 3.4
             gemfile: Gemfile
             redis-image: valkey/valkey-bundle
